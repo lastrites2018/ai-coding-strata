@@ -1,0 +1,23 @@
+{
+  "name": "ai-coding-strata",
+  "version": "0.2.0",
+  "description": "A living profile signature shaped by repeated AI coding practice.",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lastrites2018/ai-coding-strata.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "collect": "node ./src/collect-usage.mjs",
+    "generate": "node ./src/cli.mjs",
+    "sync:github": "node ./src/sync-github-login.mjs",
+    "update": "npm run sync:github && npm run collect && npm run generate",
+    "test": "node --test",
+    "check": "npm test"
+  }
+}
