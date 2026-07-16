@@ -19,6 +19,7 @@ test("renders a deterministic standalone SVG", () => {
 
   assert.equal(first, second);
   assert.match(first, /^<svg xmlns=/);
+  assert.match(first, /<title[^>]*>octocat AI coding strata, 12\.4B tokens<\/title>/);
   assert.match(first, />12.4B<\/text>/);
   assert.match(first, />@octocat<\/text>/);
   assert.match(first, />ROLLING 12M · UPDATED 2026.07<\/text>/);

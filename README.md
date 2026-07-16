@@ -1,6 +1,6 @@
 # ai-coding-strata
 
-> A living profile signature shaped by repeated AI coding practice.
+> A living profile signature shaped by accumulated AI coding activity.
 
 `ai-coding-strata` turns aggregated AI coding token activity into a standalone
 SVG for a GitHub profile. The card exposes a compact total and twelve coarse

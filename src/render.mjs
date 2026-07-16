@@ -69,7 +69,7 @@ export function renderCard(model) {
   const crests = slabs.map(({ crest }) => crest);
   const upperContour = buildContour(crests, 26);
   const lowerContour = buildContour(crests, 56);
-  const title = escapeXml(`${model.githubLogin} AI practice strata, ${model.milestone} tokens`);
+  const title = escapeXml(`${model.githubLogin} AI coding strata, ${model.milestone} tokens`);
   const description = escapeXml(
     `Twelve coarse activity bands form a changing signature. ${model.activeBuckets} bands contain activity.${model.periodEnd === null ? "" : ` Updated ${model.periodEnd}.`}`,
   );
