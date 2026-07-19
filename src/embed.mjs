@@ -8,7 +8,7 @@ const CACHE_KEY_PATTERN = /^[a-f0-9]{12}$/;
 const PREVIEW_START = "<!-- ai-coding-strata-preview:start -->";
 const PREVIEW_END = "<!-- ai-coding-strata-preview:end -->";
 const PREVIEW_PATTERN = new RegExp(
-  `${PREVIEW_START}\\n[\\s\\S]*?\\n${PREVIEW_END}`,
+  `${PREVIEW_START}(\\r?\\n)[\\s\\S]*?\\1${PREVIEW_END}`,
 );
 
 function validateCacheKey(value) {
@@ -46,15 +46,17 @@ export function updateReadmePreview(source, cacheKey) {
   }
 
   const assetName = createCardAssetName(cacheKey);
-  if (!PREVIEW_PATTERN.test(source)) {
+  const match = PREVIEW_PATTERN.exec(source);
+  if (!match) {
     throw new TypeError("README must contain the AI coding strata preview markers");
   }
 
+  const lineEnding = match[1];
   const preview = [
     PREVIEW_START,
     `![AI coding strata](./public/${assetName})`,
     PREVIEW_END,
-  ].join("\n");
+  ].join(lineEnding);
 
   return source.replace(PREVIEW_PATTERN, preview);
 }

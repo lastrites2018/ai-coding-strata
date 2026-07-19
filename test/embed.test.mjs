@@ -41,6 +41,15 @@ test("updates only the marked README preview", () => {
   assert.match(updated, /Keep this section\./);
 });
 
+test("updates a CRLF README preview without changing its line endings", () => {
+  const crlfReadme = readme.replaceAll("\n", "\r\n");
+  const expected = readme
+    .replace("./public/card.svg", "./public/card-0123456789ab.svg")
+    .replaceAll("\n", "\r\n");
+
+  assert.equal(updateReadmePreview(crlfReadme, cacheKey), expected);
+});
+
 test("rejects a README without explicit preview markers", () => {
   assert.throws(
     () => updateReadmePreview("![AI coding strata](./public/card.svg)\n", cacheKey),
