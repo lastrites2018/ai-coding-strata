@@ -1,8 +1,9 @@
 {
-  "version": 2,
+  "version": 3,
   "githubLogin": "octocat",
   "totalTokens": 123456789,
   "periodEnd": "2026-07",
+  "asOfDate": "2026-07-19",
   "activity": [
     1200000,
     2400000,

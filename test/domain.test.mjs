@@ -10,10 +10,11 @@ import {
 } from "../src/domain.mjs";
 
 const validSnapshot = Object.freeze({
-  version: 2,
+  version: 3,
   githubLogin: "octocat",
   totalTokens: 12_438_921_040,
   periodEnd: "2026-07",
+  asOfDate: "2026-07-19",
   activity: Object.freeze([
     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
   ]),
@@ -53,19 +54,30 @@ test("requires exactly twelve bounded integer buckets", () => {
   );
 });
 
-test("requires a monthly period anchor for version 2 snapshots", () => {
+test("requires monthly and daily anchors for version 3 snapshots", () => {
   assert.throws(
     () => validateSnapshot({ ...validSnapshot, periodEnd: "2026-13" }),
     /YYYY-MM/,
   );
+  assert.throws(
+    () => validateSnapshot({ ...validSnapshot, asOfDate: "2026-02-31" }),
+    /real calendar date/,
+  );
 });
 
-test("continues to read version 1 snapshots during migration", () => {
-  const { periodEnd: _, ...legacy } = validSnapshot;
-  const result = validateSnapshot({ ...legacy, version: 1 });
+test("continues to read version 1 and 2 snapshots during migration", () => {
+  const {
+    periodEnd: _,
+    asOfDate: __,
+    ...legacy
+  } = validSnapshot;
+  const version1 = validateSnapshot({ ...legacy, version: 1 });
+  const version2 = validateSnapshot({ ...legacy, version: 2, periodEnd: "2026-07" });
 
-  assert.equal(result.version, 1);
-  assert.equal(Object.hasOwn(result, "periodEnd"), false);
+  assert.equal(version1.version, 1);
+  assert.equal(Object.hasOwn(version1, "periodEnd"), false);
+  assert.equal(version2.version, 2);
+  assert.equal(Object.hasOwn(version2, "asOfDate"), false);
 });
 
 test("derives the public milestone instead of exposing the exact total", () => {
@@ -87,6 +99,8 @@ test("derives the same immutable model for the same input", () => {
   assert.deepEqual(first, second);
   assert.equal(Object.isFrozen(first.levels), true);
   assert.equal(Object.isFrozen(first.notches), true);
+  assert.equal(first.asOfDate, "2026-07-19");
+  assert.equal(Object.hasOwn(first, "activeBuckets"), false);
 });
 
 test("does not encode exact private counts when the public model is unchanged", () => {

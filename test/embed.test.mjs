@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import {
+  createCardAssetName,
   createCardCacheKey,
   createProfileMarkdown,
   syncEmbedArtifacts,
@@ -29,10 +30,14 @@ test("derives a deterministic compact cache key from SVG content", () => {
   assert.notEqual(createCardCacheKey("<svg>first</svg>"), createCardCacheKey("<svg>second</svg>"));
 });
 
+test("turns the content key into an immutable asset path", () => {
+  assert.equal(createCardAssetName(cacheKey), "card-0123456789ab.svg");
+});
+
 test("updates only the marked README preview", () => {
   const updated = updateReadmePreview(readme, cacheKey);
 
-  assert.match(updated, /\.\/public\/card\.svg\?v=0123456789ab/);
+  assert.match(updated, /\.\/public\/card-0123456789ab\.svg/);
   assert.match(updated, /Keep this section\./);
 });
 
@@ -43,11 +48,12 @@ test("rejects a README without explicit preview markers", () => {
   );
 });
 
-test("creates a cache-busted profile Markdown link", () => {
+test("creates a content-addressed profile Markdown link", () => {
   assert.equal(
     createProfileMarkdown({ githubLogin: "octocat", cacheKey }),
-    "[![AI coding strata](https://raw.githubusercontent.com/octocat/ai-coding-strata/main/public/card.svg?v=0123456789ab)](https://github.com/octocat/ai-coding-strata)",
+    "[![AI coding strata](https://raw.githubusercontent.com/octocat/ai-coding-strata/main/public/card-0123456789ab.svg)](https://github.com/octocat/ai-coding-strata)",
   );
+  assert.equal(createProfileMarkdown({ githubLogin: "octocat", cacheKey }).includes("?"), false);
 });
 
 test("writes the README preview and reusable profile snippet together", async () => {
@@ -63,6 +69,6 @@ test("writes the README preview and reusable profile snippet together", async ()
     cacheKey,
   });
 
-  assert.match(await readFile(readmePath, "utf8"), /card\.svg\?v=0123456789ab/);
+  assert.match(await readFile(readmePath, "utf8"), /card-0123456789ab\.svg/);
   assert.match(await readFile(snippetPath, "utf8"), /raw\.githubusercontent\.com\/octocat/);
 });

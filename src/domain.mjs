@@ -1,7 +1,10 @@
 import { createHash } from "node:crypto";
 
+import { validateIsoDate } from "./date.mjs";
+
 const LEGACY_SNAPSHOT_KEYS = new Set(["version", "githubLogin", "totalTokens", "activity"]);
-const SNAPSHOT_KEYS = new Set([...LEGACY_SNAPSHOT_KEYS, "periodEnd"]);
+const VERSION_2_SNAPSHOT_KEYS = new Set([...LEGACY_SNAPSHOT_KEYS, "periodEnd"]);
+const VERSION_3_SNAPSHOT_KEYS = new Set([...VERSION_2_SNAPSHOT_KEYS, "asOfDate"]);
 const OWNER_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
 const PERIOD_PATTERN = /^\d{4}-(?:0[1-9]|1[0-2])$/;
 const BUCKET_COUNT = 12;
@@ -28,11 +31,15 @@ export function validateSnapshot(input) {
     throw new TypeError("snapshot must be a plain object");
   }
 
-  if (input.version !== 1 && input.version !== 2) {
-    throw new TypeError("snapshot version must be 1 or 2");
+  if (input.version !== 1 && input.version !== 2 && input.version !== 3) {
+    throw new TypeError("snapshot version must be 1, 2, or 3");
   }
 
-  const allowedKeys = input.version === 1 ? LEGACY_SNAPSHOT_KEYS : SNAPSHOT_KEYS;
+  const allowedKeys = input.version === 1
+    ? LEGACY_SNAPSHOT_KEYS
+    : input.version === 2
+      ? VERSION_2_SNAPSHOT_KEYS
+      : VERSION_3_SNAPSHOT_KEYS;
   const keys = Object.keys(input);
   const unknownKeys = keys.filter((key) => !allowedKeys.has(key));
   if (unknownKeys.length > 0) {
@@ -57,8 +64,11 @@ export function validateSnapshot(input) {
     assertSafeCount(value, `activity[${index}]`);
   });
 
-  if (input.version === 2 && !PERIOD_PATTERN.test(input.periodEnd)) {
+  if (input.version >= 2 && !PERIOD_PATTERN.test(input.periodEnd)) {
     throw new TypeError("periodEnd must use YYYY-MM");
+  }
+  if (input.version === 3) {
+    validateIsoDate(input.asOfDate);
   }
 
   const snapshot = {
@@ -67,8 +77,11 @@ export function validateSnapshot(input) {
     totalTokens: input.totalTokens,
     activity: Object.freeze([...input.activity]),
   };
-  if (input.version === 2) {
+  if (input.version >= 2) {
     snapshot.periodEnd = input.periodEnd;
+  }
+  if (input.version === 3) {
+    snapshot.asOfDate = input.asOfDate;
   }
 
   return Object.freeze(snapshot);
@@ -141,7 +154,7 @@ export function deriveCardModel(input) {
     milestone,
     levels,
     notches,
-    activeBuckets: levels.filter((level) => level > 0).length,
     periodEnd: snapshot.periodEnd ?? null,
+    asOfDate: snapshot.asOfDate ?? null,
   });
 }

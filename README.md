@@ -7,8 +7,12 @@ SVG for a GitHub profile. The card exposes a compact total and twelve coarse
 monthly strata; raw prompts, conversations, file paths, and exact monthly
 counts are not embedded in the SVG.
 
+The same landscape changes with Korea's four seasons. The update date selects
+one seasonal palette, the color deepens through four phases within the month,
+and the public coarse model deterministically places a few restrained glints.
+
 <!-- ai-coding-strata-preview:start -->
-![AI coding strata](./public/card.svg?v=5dea331b0364)
+![AI coding strata](./public/card-65367b0e52da.svg)
 <!-- ai-coding-strata-preview:end -->
 
 ## Requirements
@@ -28,26 +32,29 @@ git clone https://github.com/YOUR_USERNAME/ai-coding-strata.git
 cd ai-coding-strata
 gh auth login
 npm run update
-git add README.md public/card.svg public/profile-snippet.md
+git add README.md public/card*.svg public/profile-snippet.md
 git commit -m "Update card"
 git push
 ```
 
 The command resolves the authenticated GitHub login, reads the standard local
-Claude Code and Codex log directories, and writes `public/card.svg`. Replace
-`YOUR_USERNAME` with your GitHub login.
+Claude Code and Codex log directories, and writes both `public/card.svg` and a
+content-addressed `public/card-<hash>.svg`. Replace `YOUR_USERNAME` with your
+GitHub login.
 
-The update also writes cache-busted Markdown for a GitHub profile:
+The update also writes content-addressed Markdown for a GitHub profile:
 
 ```sh
 cat public/profile-snippet.md
 ```
 
 Copy that line into the profile repository's `README.md`. Repeat the copy after
-each card update: the `?v=` value is derived from the SVG content, so changing
-it invalidates GitHub's image cache. The generator updates this repository's
-marked README preview automatically, but it does not modify a separate profile
-repository.
+each card update. The generated filename is derived from the SVG content, so a
+changed card uses a new URL instead of relying on a query string that an image
+cache may ignore. Older content-addressed cards remain in the repository so a
+separate profile README keeps working until its snippet is updated. The
+generator updates this repository's marked README preview automatically, but it
+does not modify a separate profile repository.
 
 ## Usage collection
 
@@ -74,7 +81,8 @@ The committed SVG contains:
 - the authenticated GitHub login
 - a compact token milestone
 - twelve quantized activity levels
-- a month-level update anchor
+- a month-level rolling-window anchor
+- a day-level update date used for the Korea-season color phase
 
 It does not contain raw log records or the private aggregate JSON.
 

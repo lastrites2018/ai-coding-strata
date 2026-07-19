@@ -27,11 +27,15 @@ export function createCardCacheKey(svg) {
   return createHash("sha256").update(svg).digest("hex").slice(0, 12);
 }
 
+export function createCardAssetName(cacheKey) {
+  return `card-${validateCacheKey(cacheKey)}.svg`;
+}
+
 export function createProfileMarkdown({ githubLogin, cacheKey }) {
   const login = validateGithubLogin(githubLogin);
-  const version = validateCacheKey(cacheKey);
+  const assetName = createCardAssetName(cacheKey);
   const repositoryUrl = `https://github.com/${login}/ai-coding-strata`;
-  const cardUrl = `https://raw.githubusercontent.com/${login}/ai-coding-strata/main/public/card.svg?v=${version}`;
+  const cardUrl = `https://raw.githubusercontent.com/${login}/ai-coding-strata/main/public/${assetName}`;
 
   return `[![AI coding strata](${cardUrl})](${repositoryUrl})`;
 }
@@ -41,14 +45,14 @@ export function updateReadmePreview(source, cacheKey) {
     throw new TypeError("README source must be a string");
   }
 
-  const version = validateCacheKey(cacheKey);
+  const assetName = createCardAssetName(cacheKey);
   if (!PREVIEW_PATTERN.test(source)) {
     throw new TypeError("README must contain the AI coding strata preview markers");
   }
 
   const preview = [
     PREVIEW_START,
-    `![AI coding strata](./public/card.svg?v=${version})`,
+    `![AI coding strata](./public/${assetName})`,
     PREVIEW_END,
   ].join("\n");
 
@@ -64,12 +68,14 @@ export async function syncEmbedArtifacts({
   const readme = await readFile(readmePath, "utf8");
   const nextReadme = updateReadmePreview(readme, cacheKey);
   const profileMarkdown = createProfileMarkdown({ githubLogin, cacheKey });
+  const assetName = createCardAssetName(cacheKey);
 
   await writeUtf8Atomically(readmePath, nextReadme);
   await writeUtf8Atomically(snippetPath, `${profileMarkdown}\n`);
 
   return Object.freeze({
     cacheKey,
+    assetName,
     profileMarkdown,
     readmePath,
     snippetPath,

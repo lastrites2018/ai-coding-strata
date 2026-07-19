@@ -25,7 +25,7 @@ if (process.argv.length > 2) {
       cacheKey: result.cacheKey,
     });
     console.log(`Generated ${result.milestone} card (${result.bytes} bytes)`);
-    console.log("Updated cache-busted README preview and profile Markdown snippet");
+    console.log(`Updated immutable ${result.assetName} preview and profile Markdown snippet`);
   } catch (error) {
     const message = error instanceof Error ? error.message : "unknown error";
     console.error(`Card generation failed: ${message}`);
