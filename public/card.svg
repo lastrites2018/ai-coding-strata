@@ -1,33 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" role="img" aria-labelledby="card-title card-desc">
   <title id="card-title">lastrites2018 AI coding strata, 58.4B tokens</title>
-  <desc id="card-desc">Twelve coarse activity bands form a changing signature. 11 bands contain activity. Updated 2026-07.</desc>
+  <desc id="card-desc">Twelve coarse monthly activity bands form a changing signature. Updated 2026-07-19.</desc>
+  <defs>
+    <linearGradient id="seasonal-strata-gradient" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#005E53"/>
+      <stop offset="0.74" stop-color="#0A9F76"/>
+      <stop offset="1" stop-color="#4FE0FF" stop-opacity="0.64"/>
+    </linearGradient>
+  </defs>
   <rect x="1" y="1" width="798" height="398" rx="28" fill="#090b10" stroke="#242a35" stroke-width="2"/>
   <text x="28" y="38" fill="#8992a3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" letter-spacing="2.2">STRATA SIGNATURE</text>
-  <text x="772" y="38" fill="#8992a3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" letter-spacing="1.6" text-anchor="end">ROLLING 12M · UPDATED 2026.07</text>
+  <text x="772" y="38" fill="#8992a3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" letter-spacing="1.6" text-anchor="end">ROLLING 12M · UPDATED 2026.07.19</text>
   <g aria-hidden="true">
-    <path d="M 28 338 L 28 326 L 45.36 304 L 66.44 323 L 78.84 311 L 90 332 L 90 338 Z" fill="#3a9bff" fill-opacity="0.18" stroke="#0b0e14" stroke-width="4"/>
-    <path d="M 90 338 L 90 276 L 107.36 242 L 128.44 285 L 140.84 261 L 152 282 L 152 338 Z" fill="#3a9bff" fill-opacity="0.29" stroke="#0b0e14" stroke-width="4"/>
-    <path d="M 152 338 L 152 240 L 169.36 230 L 190.44 225 L 202.84 225 L 214 246 L 214 338 Z" fill="#3a9bff" fill-opacity="0.41" stroke="#0b0e14" stroke-width="4"/>
-    <path d="M 214 338 L 214 240 L 231.36 230 L 252.44 225 L 264.84 225 L 276 246 L 276 338 Z" fill="#3a9bff" fill-opacity="0.41" stroke="#0b0e14" stroke-width="4"/>
-    <path d="M 276 338 L 276 240 L 293.36 218 L 314.44 237 L 326.84 225 L 338 246 L 338 338 Z" fill="#3a9bff" fill-opacity="0.41" stroke="#0b0e14" stroke-width="4"/>
-    <path d="M 338 338 L 338 240 L 355.36 230 L 376.44 225 L 388.84 225 L 400 246 L 400 338 Z" fill="#3a9bff" fill-opacity="0.41" stroke="#0b0e14" stroke-width="4"/>
-    <path d="M 400 338 L 400 204 L 417.36 182 L 438.44 201 L 450.84 189 L 462 210 L 462 338 Z" fill="#3a9bff" fill-opacity="0.53" stroke="#0b0e14" stroke-width="4"/>
-    <path d="M 462 338 L 462 132 L 479.36 98 L 500.44 141 L 512.84 117 L 524 138 L 524 338 Z" fill="#3a9bff" fill-opacity="0.76" stroke="#0b0e14" stroke-width="4"/>
-    <path d="M 524 338 L 524 96 L 541.36 74 L 562.44 93 L 574.84 81 L 586 102 L 586 338 Z" fill="#3a9bff" fill-opacity="0.87" stroke="#0b0e14" stroke-width="4"/>
-    <path d="M 586 338 L 586 132 L 603.36 98 L 624.44 141 L 636.84 117 L 648 138 L 648 338 Z" fill="#3a9bff" fill-opacity="0.76" stroke="#0b0e14" stroke-width="4"/>
-    <path d="M 648 338 L 648 96 L 665.36 86 L 686.44 81 L 698.84 81 L 710 102 L 710 338 Z" fill="#3a9bff" fill-opacity="0.87" stroke="#0b0e14" stroke-width="4"/>
-    <path d="M 710 338 L 710 132 L 727.36 122 L 748.44 117 L 760.84 117 L 772 138 L 772 338 Z" fill="#3a9bff" fill-opacity="0.76" stroke="#0b0e14" stroke-width="4"/>
-    <path d="M 59 340 L 121 290 L 183 254 L 245 254 L 307 254 L 369 254 L 431 218 L 493 146 L 555 110 L 617 146 L 679 110 L 741 146" fill="none" stroke="#b9dcff" stroke-opacity="0.42" stroke-width="1"/>
-    <path d="M 59 370 L 121 320 L 183 284 L 245 284 L 307 284 L 369 284 L 431 248 L 493 176 L 555 140 L 617 176 L 679 140 L 741 176" fill="none" stroke="#b9dcff" stroke-opacity="0.24" stroke-width="1"/>
-    <line x1="28" y1="338" x2="772" y2="338" stroke="#b9dcff" stroke-opacity="0.2" stroke-width="1"/>
+    <path d="M 28 338 L 28 326 L 45.36 304 L 66.44 323 L 78.84 311 L 90 332 L 90 338 Z" fill="url(#seasonal-strata-gradient)" fill-opacity="0.18" stroke="#0b0e14" stroke-width="4"/>
+    <path d="M 90 338 L 90 276 L 107.36 254 L 128.44 273 L 140.84 261 L 152 282 L 152 338 Z" fill="url(#seasonal-strata-gradient)" fill-opacity="0.29" stroke="#0b0e14" stroke-width="4"/>
+    <path d="M 152 338 L 152 240 L 169.36 218 L 190.44 237 L 202.84 225 L 214 246 L 214 338 Z" fill="url(#seasonal-strata-gradient)" fill-opacity="0.41" stroke="#0b0e14" stroke-width="4"/>
+    <path d="M 214 338 L 214 240 L 231.36 230 L 252.44 225 L 264.84 225 L 276 246 L 276 338 Z" fill="url(#seasonal-strata-gradient)" fill-opacity="0.41" stroke="#0b0e14" stroke-width="4"/>
+    <path d="M 276 338 L 276 240 L 293.36 206 L 314.44 249 L 326.84 225 L 338 246 L 338 338 Z" fill="url(#seasonal-strata-gradient)" fill-opacity="0.41" stroke="#0b0e14" stroke-width="4"/>
+    <path d="M 338 338 L 338 240 L 355.36 218 L 376.44 237 L 388.84 225 L 400 246 L 400 338 Z" fill="url(#seasonal-strata-gradient)" fill-opacity="0.41" stroke="#0b0e14" stroke-width="4"/>
+    <path d="M 400 338 L 400 204 L 417.36 194 L 438.44 189 L 450.84 189 L 462 210 L 462 338 Z" fill="url(#seasonal-strata-gradient)" fill-opacity="0.53" stroke="#0b0e14" stroke-width="4"/>
+    <path d="M 462 338 L 462 132 L 479.36 110 L 500.44 129 L 512.84 117 L 524 138 L 524 338 Z" fill="url(#seasonal-strata-gradient)" fill-opacity="0.76" stroke="#0b0e14" stroke-width="4"/>
+    <path d="M 524 338 L 524 96 L 541.36 86 L 562.44 81 L 574.84 81 L 586 102 L 586 338 Z" fill="url(#seasonal-strata-gradient)" fill-opacity="0.87" stroke="#0b0e14" stroke-width="4"/>
+    <path d="M 586 338 L 586 132 L 603.36 98 L 624.44 141 L 636.84 117 L 648 138 L 648 338 Z" fill="url(#seasonal-strata-gradient)" fill-opacity="0.76" stroke="#0b0e14" stroke-width="4"/>
+    <path d="M 648 338 L 648 96 L 665.36 74 L 686.44 93 L 698.84 81 L 710 102 L 710 338 Z" fill="url(#seasonal-strata-gradient)" fill-opacity="0.87" stroke="#0b0e14" stroke-width="4"/>
+    <path d="M 710 338 L 710 132 L 727.36 98 L 748.44 141 L 760.84 117 L 772 138 L 772 338 Z" fill="url(#seasonal-strata-gradient)" fill-opacity="0.76" stroke="#0b0e14" stroke-width="4"/>
+    <path d="M 59 340 L 121 290 L 183 254 L 245 254 L 307 254 L 369 254 L 431 218 L 493 146 L 555 110 L 617 146 L 679 110 L 741 146" fill="none" stroke="#4FE0FF" stroke-opacity="0.3" stroke-width="1.2"/>
+    <path d="M 59 370 L 121 320 L 183 284 L 245 284 L 307 284 L 369 284 L 431 248 L 493 176 L 555 140 L 617 176 L 679 140 L 741 176" fill="none" stroke="#4FE0FF" stroke-opacity="0.42" stroke-width="1"/>
+    <line x1="28" y1="338" x2="772" y2="338" stroke="#4FE0FF" stroke-opacity="0.18" stroke-width="1"/>
+    <g aria-hidden="true" opacity="0.68">
+      <circle cx="679" cy="84" r="3" fill="#D8FFF0"/>
+      <circle cx="741" cy="120" r="4" fill="#D8FFF0"/>
+      <line x1="113" y1="261" x2="131" y2="251" stroke="#D8FFF0" stroke-width="1.5"/>
+    </g>
   </g>
   <g aria-hidden="true">
-    <line x1="156" y1="203" x2="260" y2="203" stroke="#e9f3ff" stroke-opacity="0.48"/>
-    <line x1="540" y1="203" x2="644" y2="203" stroke="#e9f3ff" stroke-opacity="0.48"/>
+    <line x1="156" y1="203" x2="260" y2="203" stroke="#4FE0FF" stroke-opacity="0.48"/>
+    <line x1="540" y1="203" x2="644" y2="203" stroke="#4FE0FF" stroke-opacity="0.48"/>
     <rect x="252" y="143" width="296" height="120" fill="#0d1119" fill-opacity="0.9" stroke="#e9f3ff" stroke-opacity="0.12"/>
   </g>
   <text x="400" y="232" fill="#f5f9ff" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="92" font-weight="500" letter-spacing="-7" text-anchor="middle">58.4B</text>
   <text x="400" y="252" fill="#8992a3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500" letter-spacing="2.4" text-anchor="middle">TOKENS</text>
   <text x="28" y="376" fill="#8992a3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" letter-spacing="2.2">@lastrites2018</text>
-  <text x="772" y="376" fill="#8992a3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="500" letter-spacing="2.2" text-anchor="end">11/12 ACTIVE STRATA</text>
 </svg>

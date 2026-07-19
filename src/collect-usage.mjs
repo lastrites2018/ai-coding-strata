@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { validateSnapshot } from "./domain.mjs";
 import { collectLocalUsage } from "./local-usage.mjs";
 import { readJsonRegularFile, writeUtf8Atomically } from "./safe-file.mjs";
+import { koreanDateKey } from "./date.mjs";
 
 const MAX_INPUT_BYTES = 16 * 1024;
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -17,13 +18,15 @@ try {
   }
 
   const existing = await readJsonRegularFile(snapshotPath, { maxBytes: MAX_INPUT_BYTES });
-  const usage = await collectLocalUsage();
+  const now = new Date();
+  const usage = await collectLocalUsage({ now });
   const updated = validateSnapshot({
-    version: 2,
+    version: 3,
     githubLogin: existing.githubLogin,
     totalTokens: usage.totalTokens,
     activity: usage.activity,
     periodEnd: usage.periodEnd,
+    asOfDate: koreanDateKey(now),
   });
 
   await writeUtf8Atomically(snapshotPath, `${JSON.stringify(updated, null, 2)}\n`, {
