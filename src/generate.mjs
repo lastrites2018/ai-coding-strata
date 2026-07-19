@@ -1,4 +1,5 @@
 import { deriveCardModel } from "./domain.mjs";
+import { createCardCacheKey } from "./embed.mjs";
 import { renderCard } from "./render.mjs";
 import { readJsonRegularFile, writeUtf8Atomically } from "./safe-file.mjs";
 
@@ -12,6 +13,8 @@ export async function generateCard({ inputPath, outputPath }) {
 
   return Object.freeze({
     bytes: Buffer.byteLength(svg, "utf8"),
+    cacheKey: createCardCacheKey(svg),
+    githubLogin: model.githubLogin,
     milestone: model.milestone,
     outputPath,
   });

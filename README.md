@@ -7,7 +7,9 @@ SVG for a GitHub profile. The card exposes a compact total and twelve coarse
 monthly strata; raw prompts, conversations, file paths, and exact monthly
 counts are not embedded in the SVG.
 
-![AI coding strata](./public/card.svg)
+<!-- ai-coding-strata-preview:start -->
+![AI coding strata](./public/card.svg?v=5dea331b0364)
+<!-- ai-coding-strata-preview:end -->
 
 ## Requirements
 
@@ -26,7 +28,7 @@ git clone https://github.com/YOUR_USERNAME/ai-coding-strata.git
 cd ai-coding-strata
 gh auth login
 npm run update
-git add public/card.svg
+git add README.md public/card.svg public/profile-snippet.md
 git commit -m "Update card"
 git push
 ```
@@ -35,13 +37,17 @@ The command resolves the authenticated GitHub login, reads the standard local
 Claude Code and Codex log directories, and writes `public/card.svg`. Replace
 `YOUR_USERNAME` with your GitHub login.
 
-Add the generated asset to a GitHub profile README:
+The update also writes cache-busted Markdown for a GitHub profile:
 
-```md
-[![AI coding strata](https://raw.githubusercontent.com/YOUR_USERNAME/ai-coding-strata/main/public/card.svg)](https://github.com/YOUR_USERNAME/ai-coding-strata)
+```sh
+cat public/profile-snippet.md
 ```
 
-GitHub's image cache may delay visible card updates after a push.
+Copy that line into the profile repository's `README.md`. Repeat the copy after
+each card update: the `?v=` value is derived from the SVG content, so changing
+it invalidates GitHub's image cache. The generator updates this repository's
+marked README preview automatically, but it does not modify a separate profile
+repository.
 
 ## Usage collection
 

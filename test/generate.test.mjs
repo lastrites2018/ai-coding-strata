@@ -24,6 +24,8 @@ test("writes a generated SVG", async () => {
   const output = await readFile(outputPath, "utf8");
 
   assert.equal(result.milestone, "12.4B");
+  assert.equal(result.githubLogin, "octocat");
+  assert.match(result.cacheKey, /^[a-f0-9]{12}$/);
   assert.match(output, /^<svg/);
 });
 
